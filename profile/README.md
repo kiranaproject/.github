@@ -29,11 +29,15 @@ graph TD
     subgraph Samarinda["The Samarinda DE Project Family (Desktop Environment)"]
         Wmsama["wmsama<br/><b>Compositing Window Manager</b><br/><i>Vector borders, soft drop shadows, edge tiling</i>"]
         Shellsama["shellsama<br/><b>Desktop Shell & Panel</b><br/><i>Cutefish-inspired unified dock, launcher & status area</i>"]
+        Configsama["configsama<br/><b>Control Center & Settings</b><br/><i>WLAN, displays, appearance, dock</i>"]
+        Filesama["filesama<br/><b>File Manager</b><br/><i>Breadcrumb pathbar, sidebar, table views</i>"]
 
         FloriaLib --> Wmsama
         Ft --> Wmsama
         FtPas --> Shellsama
         FloriaLib --> Shellsama
+        FtPas --> Configsama
+        FtPas --> Filesama
     end
 ```
 
@@ -78,9 +82,13 @@ A modern, standalone Object Pascal JavaScript engine and reactive UI runtime des
 
 ## The Samarinda DE Project Family
 
-The **Samarinda Desktop Environment** is a lightweight, elegant desktop experience built exclusively for Linux on native **X11/XCB** (deliberately eschewing Wayland complexity in favor of reliable, lightweight simplicity). Powered by the Floria stack, Samarinda delivers smooth compositing, high-fidelity vector decorations, and modern window ergonomics.
+The **Samarinda Desktop Environment** is a lightweight desktop experience built exclusively for Linux on native **X11/XCB**. Powered by the Floria stack, Samarinda provides compositing, subpixel vector decorations, and window management ergonomics.
 
-![Samarinda Desktop Environment](../asset/samarinda_de.jpg)
+![Samarinda Desktop Environment](../asset/samarinda_de.png)
+
+### Desktop environment showcase
+
+![Samarinda Desktop Environment Showcase](../asset/samarinda_showcase.gif)
 
 ### 1. [`wmsama`](https://github.com/kiranaproject/wmsama) — Samarinda Compositing Window Manager
 A modern X11 reparenting compositing window manager written in Free Pascal, powered by `florialib`, `AggPas`, and `floria-toolkit`.
@@ -93,12 +101,24 @@ A modern X11 reparenting compositing window manager written in Free Pascal, powe
 
 ### 2. [`shellsama`](https://github.com/kiranaproject/shellsama) — Samarinda Desktop Shell
 The unified native desktop shell and dock for Samarinda DE, engineered with `ftpas` and `florialib`.
-- **Conceived as a Cutefish Replacement**: Born out of the stagnant development of CutefishOS, `shellsama` was created to be a direct, modern replacement that "just works" out of the box with clean aesthetics and zero fuss.
-- **No Configuration Bloat**: Deliberately rejects the endless, messy configuration menus of KDE and avoids the over-engineered modular applet architectures of old GNOME or Cinnamon. The guiding philosophy is simple: *"You want to customize? Code it and compile it yourself."*
+- **Conceived as a Cutefish Replacement**: Born out of the stagnant development of CutefishOS, `shellsama` was created to be a direct replacement that functions out of the box with clean aesthetics and zero fuss.
+- **Focused Architecture**: Rejects complex configuration trees and over-engineered modular applet architectures in favor of a cohesive, compiled desktop shell.
 - **Desktop Surface (`shellsama.desktop.pas`)**: Lightweight root desktop canvas managing wallpapers and desktop application shortcuts (`shellsama.desktopapps.pas`).
-- **Integrated Bottom Dock/Panel (`shellsama.bottompanel.pas`, `shellsama.panel.pas`)**: A sleek, unified dock/panel providing running task indicators, workspace switching, and built-in system status.
-- **Application Launcher (`shellsama.launcher.pas`)**: A fast, distraction-free application launcher indexing system `.desktop` files.
+- **Integrated Bottom Dock/Panel (`shellsama.bottompanel.pas`, `shellsama.panel.pas`)**: A unified dock/panel providing running task indicators, workspace switching, and built-in system status.
+- **Application Launcher (`shellsama.launcher.pas`)**: A distraction-free application launcher indexing system `.desktop` files.
 - **Status Area & System Tray (`shellsama.tray.pas`, `shellsama.applets.pas`)**: Tightly integrated status area for essential indicators (clock, volume, power) and standard FreeDesktop system tray notifier icons without modular applet overhead.
+
+### 3. [`configsama`](https://github.com/kiranaproject/configsama) — Samarinda Control Center & System Settings
+The native desktop configuration center for Samarinda DE, engineered with `ftpas` and declarative FTML markup.
+- **Network Management Subsystem**: Dynamic WLAN network scanning, live signal strength indicators, active connection status with IPv4 and gateway inspection, modal connection authentication dialogs, and hardware radio control backed by NetworkManager.
+- **Display & Appearance Controls**: System-wide theme toggling (Light and Dark mode), accent color selection, wallpaper management, and display resolution/scaling settings.
+- **Desktop & Dock Configuration**: Dock screen position (Left, Bottom, Right), icon size adjustment, auto-hide toggle, margin configuration, and 24-hour clock formatting.
+
+### 4. [`filesama`](https://github.com/kiranaproject/filesama) — Samarinda File Manager
+A lightweight native file manager built with `ftpas` and `floria-toolkit`.
+- **Breadcrumb Navigation**: Interactive path bar with clickable path segments and direct entry editing.
+- **Sidebar Shortcuts**: Quick access to home directory, system volumes, documents, downloads, and media.
+- **Detailed File Listings**: Table view presenting file names, file sizes, MIME types, and modification timestamps with vector icon badges.
 
 ---
 
